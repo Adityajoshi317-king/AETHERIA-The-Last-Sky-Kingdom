@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHERIA — The Last Sky Kingdom</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div id="cursor-glow"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <div class="loading-inner">
+      <div class="loading-logo">AETHERIA</div>
+      <div class="loading-sub">THE LAST SKY KINGDOM</div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <div class="loading-text" id="loading-text">Initializing World...</div>
+    </div>
+    <div class="loading-particles" id="loading-particles"></div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-logo">AETHERIA</div>
+    <div class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#characters">Characters</a>
+      <a href="#outro">The Kingdom</a>
+    </div>
+    <div class="nav-cta">Enter the Story</div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="hero">
+    <!-- Layered backgrounds -->
+    <div class="hero-bg-layer layer-sky"></div>
+    <div class="hero-bg-layer layer-clouds"></div>
+    <div class="hero-bg-layer layer-fog"></div>
+    <div class="hero-bg-layer layer-vignette"></div>
+
+    <!-- Lightning flashes -->
+    <div class="lightning" id="lightning"></div>
+
+    <!-- Floating particles canvas -->
+    <canvas id="hero-particles"></canvas>
+
+    <!-- Airship silhouettes -->
+    <div class="airship airship-1"></div>
+    <div class="airship airship-2"></div>
+    <div class="airship airship-3"></div>
+
+    <!-- Embers -->
+    <div id="embers-container"></div>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <div class="hero-eyebrow" data-reveal>— A LEGEND ABOVE THE CLOUDS —</div>
+      <h1 class="hero-title" data-reveal>
+        <span class="title-letter" style="--i:0">A</span><span class="title-letter" style="--i:1">E</span><span
+          class="title-letter" style="--i:2">T</span><span class="title-letter" style="--i:3">H</span><span
+          class="title-letter" style="--i:4">E</span><span class="title-letter" style="--i:5">R</span><span
+          class="title-letter" style="--i:6">I</span><span class="title-letter" style="--i:7">A</span>
+      </h1>
+      <div class="hero-divider" data-reveal>
+        <span class="divider-line"></span>
+        <span class="divider-icon">✦</span>
+        <span class="divider-line"></span>
+      </div>
+      <h2 class="hero-subtitle" data-reveal>The Last Sky Kingdom</h2>
+      <p class="hero-tagline" data-reveal>When the oceans swallowed the earth, humanity escaped into the skies.</p>
+      <div class="hero-buttons" data-reveal>
+        <button class="btn-primary" id="btn-enter">
+          <span class="btn-glow"></span>
+          <span class="btn-text">Enter the Story</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button class="btn-secondary" id="btn-narration">
+          <span class="btn-icon">▶</span>
+          <span class="btn-text">Play Narration</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <!-- STORY SECTION (CINEMATIC STORYBOOK) -->
+  <!-- STORY SECTION (CINEMATIC 3D STORYBOOK) -->
+  <section id="story" class="storybook-viewport">
+
+    <!-- Cinematic Progress Indicator -->
+    <div class="book-progress">
+      <div class="book-progress-fill" id="story-progress-fill"></div>
+      <div class="book-page-indicator"><span id="current-page-num">1</span> / 7</div>
+    </div>
+
+    <!-- Book Spreads Container -->
+    <div class="spreads-container" id="spreads-container">
+
+      <!-- Page 1: Drowned World -->
+      <div class="spread active" data-index="0">
+        <img src="story pages/story_image_1.png" alt="Flooded World" class="spread-bg" />
+        <div class="spread-overlay dark-grad"></div>
+        <div class="weather-layer rain-active"></div>
+        <div class="spread-content align-left">
+          <div class="spread-text-wrap">
+            <h2 class="spread-text">The world was swallowed by the sea.</h2>
+            <h2 class="spread-text">Endless storms consumed entire cities, and civilization disappeared beneath the
+              waves.</h2>
+            <h2 class="spread-text">Humanity scattered across the ruins of a drowned earth… searching for hope in the
+              darkness.</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 2: Sky Kingdom -->
+      <div class="spread" data-index="1">
+        <img src="story pages/story_image_2.png" alt="Sky Kingdom" class="spread-bg" />
+        <div class="spread-overlay gold-grad"></div>
+        <div class="weather-layer golden-beams"></div>
+        <div class="spread-content align-right">
+          <div class="spread-text-wrap">
+            <h2 class="spread-text">But legends spoke of something greater.</h2>
+            <h2 class="spread-text">A kingdom hidden above the clouds.</h2>
+            <h2 class="spread-text">A place untouched by the floods.</h2>
+            <h2 class="spread-text">Aetheria… the last sky kingdom.</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 3: Discovery -->
+      <div class="spread" data-index="2">
+        <img src="story pages/story_image_3.png" alt="Ancient Shrine" class="spread-bg" />
+        <div class="spread-overlay subsea-grad"></div>
+        <div class="weather-layer subsea-bubbles"></div>
+        <div class="spread-content align-left">
+          <div class="spread-text-wrap">
+            <h2 class="spread-text">Far below the heavens, a young scavenger named Kai wandered through the remains of
+              the old world.</h2>
+            <h2 class="spread-text">Among the ruins of a forgotten shrine, he discovered an ancient blade sealed beneath
+              the water.</h2>
+            <h2 class="spread-text">The moment his hand touched the sword… the past awakened.</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 4: Samurai Spirit -->
+      <div class="spread" data-index="3">
+        <img src="story pages/story_image_4.png" alt="Samurai Spirit" class="spread-bg" />
+        <div class="spread-overlay spirit-grad"></div>
+        <div class="weather-layer volcanic-fog"></div>
+        <div class="spread-content align-right">
+          <div class="spread-text-wrap">
+            <h2 class="spread-text">The spirit of the last samurai returned.</h2>
+            <h2 class="spread-text">Silent. Watchful. Eternal.</h2>
+            <h2 class="spread-text">Bound to protect humanity’s final chance for survival.</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 5: Warships -->
+      <div class="spread" data-index="4">
+        <img src="story pages/story_image_5.png" alt="Warships" class="spread-bg" />
+        <div class="spread-overlay storm-grad"></div>
+        <div class="weather-layer energy-pulses"></div>
+        <div class="spread-content align-left">
+          <div class="spread-text-wrap">
+            <h2 class="spread-text">As warships rose through the storm clouds and raiders hunted the legendary weapon,
+              Kai uncovered the truth hidden for centuries.</h2>
+            <h2 class="spread-text">The sword was never meant to destroy kingdoms.</h2>
+            <h2 class="spread-text">It was the key to reaching them.</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 6: Contrast -->
+      <div class="spread" data-index="5">
+        <img src="story pages/story_image_6.png" alt="Destruction and Hope" class="spread-bg" />
+        <div class="spread-overlay contrast-grad"></div>
+        <div class="spread-content align-center-bottom">
+          <div class="spread-text-wrap">
+            <h2 class="spread-text">Now the fate of humanity hangs between the drowning oceans below… and the skies
+              above.</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 7: Finale -->
+      <div class="spread" data-index="6">
+        <img src="story pages/story_image_7.png" alt="Welcome to Aetheria" class="spread-bg" />
+        <div class="spread-overlay finale-grad"></div>
+        <div class="weather-layer golden-beams"></div>
+        <div class="spread-content align-center-middle">
+          <div class="spread-text-wrap finale-text">
+            <h2 class="spread-text">In a world consumed by chaos…</h2>
+            <h2 class="spread-text">Hope survived above the clouds.</h2>
+            <h2 class="spread-text title-glow">Welcome… to Aetheria.</h2>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation Arrows -->
+    <div class="story-nav-arrows">
+      <button class="nav-arrow prev-btn" id="story-prev-btn" aria-label="Previous Page">◀</button>
+      <button class="nav-arrow next-btn" id="story-next-btn" aria-label="Next Page">▶</button>
+    </div>
+  </section>
+
+  <!-- CHARACTERS SECTION -->
+  <section id="characters">
+    <div class="characters-header" data-scroll-reveal>
+      <div class="section-tag">— THE CHOSEN —</div>
+      <h2 class="section-title">Key <em>Characters</em></h2>
+      <p class="section-sub">Interactive 3D Metal Cards — Hover to reflect the light</p>
+    </div>
+
+    <div class="characters-grid" id="characters-grid">
+
+      <!-- KAI -->
+      <div class="char-card" data-char="kai" id="card-kai">
+        <div class="card-inner">
+          <div class="card-image-wrap">
+            <img src="kai_card.png" alt="Kai" class="card-img" />
+            <div class="card-img-glow"></div>
+            <div class="card-img-overlay"></div>
+          </div>
+          <div class="card-shine"></div>
+        </div>
+        <div class="card-border-animated"></div>
+      </div>
+
+      <!-- SAMURAI SPIRIT -->
+      <div class="char-card" data-char="samurai" id="card-samurai">
+        <div class="card-inner">
+          <div class="card-image-wrap">
+            <img src="samurai_spirit_card.png" alt="The Last Samurai Spirit" class="card-img" />
+            <div class="card-img-glow spirit-glow"></div>
+            <div class="card-img-overlay"></div>
+          </div>
+          <div class="card-shine"></div>
+        </div>
+        <div class="card-border-animated"></div>
+      </div>
+
+      <!-- CAPTAIN AURELIA -->
+      <div class="char-card" data-char="aurelia" id="card-aurelia">
+        <div class="card-inner">
+          <div class="card-image-wrap">
+            <img src="captain_aurelia_card.png" alt="Captain Aurelia" class="card-img" />
+            <div class="card-img-glow gold-glow"></div>
+            <div class="card-img-overlay"></div>
+          </div>
+          <div class="card-shine"></div>
+        </div>
+        <div class="card-border-animated"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OUTRO SECTION -->
+  <section id="outro">
+    <canvas id="outro-particles"></canvas>
+    <div class="outro-rays"></div>
+    <div class="outro-fog-top"></div>
+    <div class="outro-fog-bottom"></div>
+    <div class="outro-content" data-scroll-reveal>
+      <div class="outro-eyebrow">— IN A WORLD CONSUMED BY CHAOS —</div>
+      <h2 class="outro-title">Hope Survived<br /><em>Above the Clouds.</em></h2>
+      <div class="outro-divider">
+        <span></span><span class="outro-icon">✦</span><span></span>
+      </div>
+      <p class="outro-sub">The kingdom awaits. The blade has chosen. The journey begins now.</p>
+      <button class="btn-primary btn-large" id="btn-outro">
+        <span class="btn-glow"></span>
+        <span class="btn-text">Begin Your Journey</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+    <div class="outro-vignette"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-logo">AETHERIA</div>
+    <div class="footer-sub">The Last Sky Kingdom</div>
+    <div class="footer-line"></div>
+    <div class="footer-copy">© 2025 Aetheria Universe. All rights reserved.</div>
+  </footer>
+
+  <!-- AUDIO CONTROLLER -->
+  <div id="audio-controller">
+    <div class="audio-header" id="audio-toggle-header">
+      <div class="audio-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <span>AUDIO</span>
+      </div>
+      <div class="audio-chevron" id="audio-chevron">▲</div>
+    </div>
+
+    <div class="audio-panel" id="audio-panel">
+      <!-- Background Music -->
+      <div class="audio-section">
+        <div class="audio-section-label">AMBIENT SCORE</div>
+        <div class="audio-music-row">
+          <button class="audio-btn" id="music-toggle">
+            <span id="music-icon">▶</span>
+          </button>
+          <div class="waveform-bars" id="music-waveform">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="vol-wrap">
+            <input type="range" class="vol-slider" id="music-vol" min="0" max="1" step="0.05" value="0.4" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Narration -->
+      <div class="audio-section">
+        <div class="audio-section-label">NARRATION</div>
+        <div class="audio-narration-row">
+          <button class="audio-btn" id="narration-toggle">
+            <span id="narration-icon">▶</span>
+          </button>
+          <div class="narration-progress-wrap">
+            <div class="narration-progress-track" id="narration-track">
+              <div class="narration-progress-fill" id="narration-fill"></div>
+            </div>
+            <div class="narration-time" id="narration-time">0:00</div>
+          </div>
+        </div>
+        <div class="waveform-bars narration-wave" id="narration-waveform">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden audio elements -->
+    <audio id="bg-music" loop preload="auto">
+      <source src="background_music.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="narration-audio" preload="auto">
+      <source src="Voice_Over.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

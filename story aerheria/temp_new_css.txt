@@ -1,0 +1,320 @@
+/* ── STORYBOOK VIEWPORT ───────────────────────────────────────── */
+.storybook-viewport {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2500px;
+}
+
+/* Base Container for the spreads */
+.spreads-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Individual Spreads */
+.spread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.spread.active {
+  opacity: 1;
+  pointer-events: all;
+  visibility: visible;
+}
+
+.spread-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.spread-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Mood Gradients */
+.dark-grad { background: radial-gradient(circle at 50% 50%, transparent 20%, rgba(2,6,12,0.85) 100%); }
+.gold-grad { background: radial-gradient(circle at 50% 50%, rgba(201,146,42,0.1) 0%, rgba(10,5,0,0.8) 100%); }
+.subsea-grad { background: radial-gradient(circle at 50% 50%, transparent 10%, rgba(0,40,80,0.85) 100%); }
+.spirit-grad { background: radial-gradient(circle at 50% 50%, transparent 20%, rgba(0,20,40,0.9) 100%); }
+.storm-grad { background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(5,5,10,0.85) 100%); }
+.contrast-grad { background: linear-gradient(to bottom, rgba(201,146,42,0.2) 0%, transparent 40%, rgba(0,40,80,0.6) 100%); }
+.finale-grad { background: radial-gradient(circle at 50% 50%, rgba(201,146,42,0.15) 0%, rgba(0,0,0,0.8) 100%); }
+
+/* Content alignment */
+.spread-content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  padding: 8vw;
+}
+
+.align-left { align-items: center; justify-content: flex-start; }
+.align-right { align-items: center; justify-content: flex-end; }
+.align-center-bottom { align-items: flex-end; justify-content: center; padding-bottom: 12vh; }
+.align-center-middle { align-items: center; justify-content: center; text-align: center; }
+
+.spread-text-wrap {
+  max-width: 600px;
+}
+
+.align-center-middle .spread-text-wrap,
+.align-center-bottom .spread-text-wrap {
+  max-width: 800px;
+  text-align: center;
+}
+
+.spread-text {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.4rem, 2vw, 2.5rem);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.spread.active .spread-text {
+  animation: fade-up-text 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Stagger text lines */
+.spread.active .spread-text:nth-child(1) { animation-delay: 0.2s; }
+.spread.active .spread-text:nth-child(2) { animation-delay: 0.4s; }
+.spread.active .spread-text:nth-child(3) { animation-delay: 0.6s; }
+.spread.active .spread-text:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes fade-up-text {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.title-glow {
+  color: var(--gold);
+  font-size: clamp(2rem, 3vw, 3.5rem);
+  text-shadow: 0 0 30px rgba(201,146,42,0.6), 0 4px 20px rgba(0,0,0,0.9);
+  margin-top: 2rem;
+}
+
+/* ── 3D TRANSITION ENGINE ─────────────────────────────────────── */
+.book-transition-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  perspective: 2500px;
+  display: none; /* Active only during flips */
+}
+
+.book-transition-layer.active {
+  display: block;
+}
+
+/* Half wrappers */
+.half-wrapper {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50vw;
+  overflow: hidden;
+  background: #000;
+}
+
+.static-left { left: 0; }
+.static-right { left: 50vw; }
+
+/* The inner spread container that must be shifted correctly */
+.half-wrapper .inner-spread {
+  position: absolute;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+}
+.static-left .inner-spread { left: 0; }
+.static-right .inner-spread { left: -50vw; }
+
+/* The physical flipping leaf */
+.flipping-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50vw;
+  transform-style: preserve-3d;
+  z-index: 15;
+}
+
+/* Front and back of the physical leaf */
+.leaf-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #000;
+}
+
+.leaf-front {
+  transform: rotateY(0deg);
+}
+.leaf-back {
+  transform: rotateY(180deg);
+}
+
+/* When flipping right side (Next) */
+.flipping-leaf.flip-next {
+  left: 50vw;
+  transform-origin: left center;
+}
+.flipping-leaf.flip-next .leaf-front .inner-spread { left: -50vw; } /* Current spread right half */
+.flipping-leaf.flip-next .leaf-back .inner-spread { left: 0; } /* Next spread left half */
+
+/* When flipping left side (Prev) */
+.flipping-leaf.flip-prev {
+  left: 0;
+  transform-origin: right center;
+}
+.flipping-leaf.flip-prev .leaf-front .inner-spread { left: 0; } /* Current spread left half */
+.flipping-leaf.flip-prev .leaf-back .inner-spread { left: -50vw; } /* Prev spread right half */
+
+
+/* Lighting gradients during flip */
+.shadow-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+}
+
+.shadow-left { background: linear-gradient(to left, rgba(0,0,0,0.85) 0%, transparent 60%); }
+.shadow-right { background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, transparent 60%); }
+.highlight-edge { background: linear-gradient(to right, rgba(255,255,255,0.15) 0%, transparent 10%); }
+.highlight-back-edge { background: linear-gradient(to left, rgba(255,255,255,0.15) 0%, transparent 10%); }
+
+/* Spine shadow (permanent in middle) */
+.spine-shadow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  transform: translateX(-50%);
+  background: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 50%, transparent 100%);
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* ── PROGRESS & CONTROLS ──────────────────────────────────────── */
+.book-progress {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 20;
+}
+
+.book-progress-fill {
+  width: 300px;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  position: relative;
+}
+
+.book-progress-fill::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--gold);
+  width: var(--progress, 0%);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 0 10px rgba(201,146,42,0.8);
+}
+
+.book-page-indicator {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+}
+
+/* Nav arrows */
+.story-nav-arrows {
+  position: absolute;
+  bottom: 50px;
+  right: 50px;
+  z-index: 20;
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(6, 12, 20, 0.6);
+  border: 1px solid rgba(201,146,42,0.3);
+  color: var(--gold);
+  font-size: 0.8rem;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.3s, background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.nav-arrow:hover {
+  border-color: var(--gold);
+  background: rgba(201,146,42,0.15);
+  box-shadow: 0 0 15px rgba(201,146,42,0.3);
+}
+
+.nav-arrow:active {
+  transform: scale(0.93);
+}
+
+.nav-arrow:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Weather layers */
+.weather-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
